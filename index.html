@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objeto Literal JavaScript</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Objetos Literais em JavaScript</h1>
+    <p>
+      Em JavaScript, <strong>objetos literais</strong> são uma forma simples e direta de criar objetos,
+      usando a sintaxe <code>{ chave: valor }</code>. Eles permitem armazenar
+      <strong>propriedades</strong> (dados) e <strong>métodos</strong> (funções) em uma estrutura organizada.
+    </p>
+    <p>
+      Neste exemplo, temos um objeto chamado <code>aluno</code>, que contém:
+    </p>
+    <ul>
+      <li><strong>nome</strong> (string): nome do aluno;</li>
+      <li><strong>notas</strong> (array): lista de notas;</li>
+      <li><strong>calcularMedia()</strong> (método): retorna a média das notas.</li>
+    </ul>
+
+    <h2>Código do exemplo:</h2>
+    <pre><code>
+const aluno = {
+  nome: "Bruno",
+  notas: [8, 7, 9],
+
+  calcularMedia() {
+    const soma = this.notas.reduce((total, nota) => total + nota, 0);
+    return soma / this.notas.length;
+  }
+};
+
+// Desestruturação
+const { nome } = aluno;
+
+// Spread operator para adicionar uma nova nota
+const novasNotas = [...aluno.notas, 10];
+    </code></pre>
+
+    <button onclick="mostrarResultado()">Executar Código</button>
+
+    <div id="resultado" class="output"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
